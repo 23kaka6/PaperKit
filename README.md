@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <code>Java 17+</code> &nbsp; <code>Spring Boot 3</code> &nbsp; <code>PP-OCRv6 Small</code> &nbsp; <code>REST API</code>
+  <code>Java 17+</code> &nbsp; <code>Spring Boot 3</code> &nbsp; <code>PP-OCRv6 Small</code> &nbsp; <code>REST API</code> &nbsp; <a href="LICENSE"><code>MIT License</code></a>
 </p>
 
 <p align="center">
@@ -19,7 +19,8 @@
   <a href="#api">接口调用</a> ·
   <a href="#configuration">配置</a> ·
   <a href="#architecture">代码结构</a> ·
-  <a href="#faq">常见问题</a>
+  <a href="#faq">常见问题</a> ·
+  <a href="#license">开源协议</a>
 </p>
 
 ![PaperKit 工作台首页，包含四类工具和八个快捷转换入口](docs/images/workbench.png)
@@ -346,6 +347,14 @@ vendor/maven/                本地 OCR SDK 仓库
 - PDF 转 Excel 最多接受 500 页，转 PPT 最多接受 300 页。拆分最多 1000 个范围。较大的文档可先分段再转换。
 - 服务面向可信的本地环境，未内置登录或权限管理。跨机器部署时，文件会发送到实际运行服务的主机。部署者需自行配置访问控制、传输保护、进程隔离和资源限制，并相应调整页面上的本机处理提示。
 - 处理记录只存在当前浏览器标签页。Office 转换和模型加载会使用服务器临时目录，任务结束或加载完成后程序尝试清理。已下载的文件仍由用户管理。
+
+<a name="license"></a>
+
+## 开源协议
+
+PaperKit 的原创代码和文档采用 [MIT License](LICENSE)，版权归 23kaka6 所有。允许使用、修改、分发和商用。分发软件副本或其中的实质性部分时，请保留版权声明和许可声明。
+
+第三方依赖、模型和字典各自遵循原有许可。随附声明见 [RapidOCR](src/main/resources/META-INF/rapid-license.txt) 和 [PaddleOCR](src/main/resources/META-INF/paddle-license.txt)。
 
 ---
 

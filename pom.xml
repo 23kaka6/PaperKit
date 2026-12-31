@@ -16,6 +16,14 @@
     <version>1.0.0</version>
     <name>pdf-parser</name>
     <description>Local document parsing and OCR for PDF, Office, text and images</description>
+    <url>https://github.com/23kaka6/PaperKit</url>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit/</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <properties>
         <java.version>17</java.version>
