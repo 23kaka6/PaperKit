@@ -13,13 +13,13 @@
 </p>
 
 <p align="center">
-  <a href="#快速启动">快速启动</a> ·
-  <a href="#功能与格式">功能与格式</a> ·
-  <a href="#编辑与签名">编辑与签名</a> ·
-  <a href="#接口调用">接口调用</a> ·
-  <a href="#配置">配置</a> ·
-  <a href="#代码结构">代码结构</a> ·
-  <a href="#常见问题">常见问题</a>
+  <a href="#quick-start">快速启动</a> ·
+  <a href="#features">功能与格式</a> ·
+  <a href="#pdf-editor">编辑与签名</a> ·
+  <a href="#api">接口调用</a> ·
+  <a href="#configuration">配置</a> ·
+  <a href="#architecture">代码结构</a> ·
+  <a href="#faq">常见问题</a>
 </p>
 
 ![PaperKit 工作台首页，包含四类工具和八个快捷转换入口](docs/images/workbench.png)
@@ -29,6 +29,8 @@
   <a href="docs/images/split.png">选页拆分</a> &nbsp;·&nbsp;
   <a href="docs/images/editor.png">正文编辑</a>
 </p>
+
+<a name="quick-start"></a>
 
 ## 快速启动
 
@@ -64,6 +66,8 @@ curl -fsS http://127.0.0.1:15008/api/v1/tools/status
 
 </details>
 
+<a name="features"></a>
+
 ## 功能与格式
 
 | 操作 | 输入与输出 | 如何选择 |
@@ -88,6 +92,8 @@ curl -fsS http://127.0.0.1:15008/api/v1/tools/status
 > [!NOTE]
 > **处理记录**　单文件最多 10 MB。当前标签页暂存最近 10 份处理结果，切到「处理记录」再返回工作台可继续当前操作。刷新或关闭标签页会丢失未保存的修改和下载记录。更换工具前请先保存需要的结果。
 
+<a name="pdf-editor"></a>
+
 ## 编辑与签名
 
 <details>
@@ -111,6 +117,8 @@ curl -fsS http://127.0.0.1:15008/api/v1/tools/status
 
 > [!IMPORTANT]
 > 可见签名不含数字证书，编辑文件可能影响已有的数字签名。覆盖文字、添加高亮或涂写均不能保证彻底删除敏感内容。
+
+<a name="api"></a>
 
 ## 接口调用
 
@@ -236,6 +244,8 @@ PDF、Office 和图片按内容识别。TXT 请保留 `.txt` 后缀，或使用�
 
 </details>
 
+<a name="configuration"></a>
+
 ## 配置
 
 ### LibreOffice 与字体
@@ -277,6 +287,8 @@ OCR 首次使用时加载 PP-OCRv6 Small，SDK 需要可写临时目录和加载
 
 </details>
 
+<a name="architecture"></a>
+
 ## 代码结构
 
 后端使用 Spring Boot 3.3.5、PDFBox 3.0.3、Apache POI 5.5.1 和 RapidOCRLite。版本和依赖以 [pom.xml](pom.xml) 为准。
@@ -314,6 +326,8 @@ vendor/maven/                本地 OCR SDK 仓库
 
 </details>
 
+<a name="faq"></a>
+
 ## 常见问题
 
 | 现象 | 检查方法 |
@@ -335,4 +349,4 @@ vendor/maven/                本地 OCR SDK 仓库
 
 ---
 
-<p align="center"><a href="#快速启动">返回快速启动</a> · <a href="#接口调用">查看接口</a></p>
+<p align="center"><a href="#quick-start">返回快速启动</a> · <a href="#api">查看接口</a></p>
