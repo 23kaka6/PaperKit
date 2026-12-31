@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 294" fill="none">
+  <defs>
+    <linearGradient id="back" x2=".5" y2="1">
+      <stop stop-color="#669dff"/><stop offset="1" stop-color="#224cca"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".36" y1="0" x2=".58" y2="1">
+      <stop stop-color="#8fcaff"/><stop offset=".4" stop-color="#5398ff"/><stop offset="1" stop-color="#2861eb"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".35" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#f7faff"/><stop offset="1" stop-color="#b8d6ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".8" y2=".3">
+      <stop stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-60%" y="-40%" width="240%" height="210%">
+      <feDropShadow dx="2" dy="8" stdDeviation="8" flood-color="#143f99" flood-opacity=".22"/>
+    </filter>
+    <filter id="blur" x="-20%" y="-150%" width="150%" height="400%"><feGaussianBlur stdDeviation="9"/></filter>
+    <g id="sheet">
+      <path d="M0 12Q0 0 12 0H82l24 24v105q0 12-12 12H12Q0 141 0 129Z" fill="url(#paper)" stroke="#fff" stroke-width="1.8"/>
+      <path d="M82 0v16q0 8 8 8h16" fill="#cbdeff"/>
+      <path d="M16 60h73M16 72h53M16 84h67" stroke="#ccdef9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path id="spark" d="M0-13Q1-1 12 0 1 1 0 13-1 1-12 0-1-1 0-13"/>
+  </defs>
+  <ellipse cx="227" cy="253" rx="120" ry="12" fill="#4677e3" opacity=".3" filter="url(#blur)"/>
+  <g stroke="#97b9ff" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round">
+    <path d="M132 195C7 193 22 116 59 126s-6 65-52 25M329 126C404 33 449 74 400 100s-27-28 53-3"/>
+  </g>
+  <use href="#spark" x="88" y="79" fill="#5b96ff"/>
+  <use href="#spark" transform="translate(381 188) scale(.88)" fill="#608cff"/>
+  <use href="#spark" transform="translate(322 39) scale(.66)" fill="#ffb640"/>
+  <circle cx="64" cy="220" r="4" fill="#ffb53e"/><circle cx="411" cy="143" r="4" fill="#91abff"/>
+  <circle cx="142" cy="38" r="3.5" fill="#99c2ff"/>
+  <g transform="rotate(-5 232 148)">
+    <path d="M111 224 102 101q-1-15 14-15h72q10 0 16 10l7 11h108q17 0 16 16l-4 103q0 15-16 15H128q-16 0-17-17Z" fill="url(#back)" stroke="#467af8" stroke-width="3"/>
+    <g filter="url(#shadow)" font-family="Arial,sans-serif" font-weight="bold" fill="white">
+      <g transform="translate(124 76) rotate(-13)">
+        <use href="#sheet"/><rect x="14" y="13" width="40" height="35" rx="6" fill="#2f75ef"/>
+        <text x="34" y="39" font-size="25" text-anchor="middle">W</text>
+      </g>
+      <g transform="translate(260 44) rotate(19)">
+        <use href="#sheet"/><rect x="47" y="25" width="40" height="35" rx="6" fill="#12af7b"/>
+        <text x="67" y="51" font-size="25" text-anchor="middle">X</text>
+      </g>
+      <g transform="translate(187 26) rotate(6)">
+        <use href="#sheet"/><rect x="14" y="13" width="52" height="32" rx="6" fill="#ff5366"/>
+        <text x="40" y="36" font-size="19" text-anchor="middle">PDF</text>
+      </g>
+    </g>
+    <path d="M122 132H223q10 0 18-10l6-6q6-6 14-6h76q18 0 15 19l-14 97q-2 18-19 18H129q-18 0-18-17l-4-77q-2-18 15-18Z" fill="url(#face)" stroke="#b6dcff" stroke-width="2.5" filter="url(#shadow)"/>
+    <path d="M122 134H223q11 0 20-10l6-6q5-6 12-6h76q14 0 13 14C220 119 236 191 112 203l-4-53q0-16 14-16" fill="url(#shine)"/>
+    <path d="M211 184l15-15 15 15m-15-14v32m-25-6v8q0 7 7 7h36q7 0 7-7v-8" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

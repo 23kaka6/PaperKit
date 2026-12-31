@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:15003}
+
+spring:
+  application:
+    name: document-parser
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 101MB
+      file-size-threshold: 10MB
+
+document:
+  ocr:
+    mode: ${DOCUMENT_OCR_MODE:auto}
+    render-dpi: ${DOCUMENT_OCR_DPI:150}
+    max-edge: ${DOCUMENT_OCR_MAX_EDGE:2200}
+    min-text-chars: ${DOCUMENT_OCR_MIN_TEXT_CHARS:20}
+    upscale-small-text: ${DOCUMENT_OCR_UPSCALE:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

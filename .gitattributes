@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.onnx binary
+*.jar binary
+# Preserve the exact bytes of the dictionary and the checksummed SDK.
+/src/main/resources/ocr/* -text
+/vendor/maven/** -text

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PaperKit · 文档工作台</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="editor.css" />
+    <script defer src="ui.js"></script>
+    <script defer src="convert.js"></script>
+    <script defer src="editor.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="pages.js"></script>
+    <script defer src="flow.js"></script>
+    <script defer src="signature.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="logo" data-do="home">
+          <img src="logo.svg" alt="" />
+          PaperKit
+        </button>
+        <nav aria-label="主导航">
+          <button data-do="home" class="on">
+            <i data-icon="work"></i>
+            工作台
+          </button>
+          <button data-do="history">
+            <i data-icon="history"></i>
+            处理记录
+          </button>
+        </nav>
+        <div class="spacer"></div>
+        <span id="status"></span>
+        <button class="help" aria-label="使用帮助" data-do="help">
+          <i data-icon="help"></i>
+          使用帮助
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="workspace">
+        <div class="panel">
+          <div id="tabs" role="group" aria-label="处理工具"></div>
+          <div id="stage"></div>
+        </div>
+        <section id="quick">
+          <div class="section-title">
+            <h2>快捷转换</h2>
+            <div id="filters" role="group" aria-label="转换方向"></div>
+          </div>
+          <div id="cards"></div>
+        </section>
+      </section>
+      <section id="history" hidden></section>
+      <footer>
+        <i data-icon="lock"></i>
+        文件在本机处理，刷新页面后清空记录
+      </footer>
+    </main>
+    <input type="file" id="pick" hidden />
+    <dialog id="help">
+      <div class="row">
+        <h2>使用帮助</h2>
+        <button class="icon" data-do="close" aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <h3>格式转换</h3>
+      <p>
+        选择文件后设置目标格式。扫描 PDF 可自动识别文字。PDF 转 PPT 可选原版式或可编辑文字。单文件最大 10 MB。
+      </p>
+      <h3>PDF 整理与编辑</h3>
+      <p>
+        拆分时可勾选缩略图或指定范围。编辑时点击正文定位光标，回车可换行，双击空白处插入独立段落。原生横排文字可自动折行、下移并续页，表单横线单行填写。扫描件可插入新段落。编辑与标注不能用于安全脱敏。
+      </p>
+      <h3>添加签名</h3>
+      <p>
+        选择页面后点击「添加签名」，输入姓名或手写。拖动签名调整位置，拖右下角缩放，选中后可用方向键微调或按
+        Delete 删除。保存会把签名图案写入 PDF，不含数字证书。
+      </p>
+      <h3>下载与隐私</h3>
+      <p>
+        处理完成后点击下载。最近 10 份结果保存在当前标签页内存，刷新或关闭后清空。Office
+        转换的临时文件会在任务结束后清理。请妥善保存原件，编辑可能影响数字签名。
+      </p>
+    </dialog>
+    <dialog id="inspect" aria-labelledby="zoomTitle">
+      <div class="row">
+        <h2 id="zoomTitle"></h2>
+        <button class="icon" data-do="zoomClose" aria-label="关闭预览"><i data-icon="x"></i></button>
+      </div>
+      <div id="zoomView"></div>
+      <div class="row">
+        <button class="secondary" id="zoomBack" data-do="zoomBack">上一页</button>
+        <button id="zoomToggle" class="primary" data-do="zoomToggle"></button>
+        <button class="secondary" id="zoomNext" data-do="zoomNext">下一页</button>
+      </div>
+    </dialog>
+    <dialog id="signatureDialog" aria-labelledby="signTitle">
+      <div class="row">
+        <h2 id="signTitle">添加签名</h2>
+        <button class="icon" id="signClose" aria-label="关闭签名"><i data-icon="x"></i></button>
+      </div>
+      <div class="signModes" role="group" aria-label="签名方式">
+        <button id="signType" aria-pressed="true">输入文字</button>
+        <button id="signDraw" aria-pressed="false">手写签名</button>
+      </div>
+      <div id="signFields">
+        <input
+          type="text"
+          id="signName"
+          maxlength="36"
+          autocomplete="off"
+          placeholder="输入姓名"
+          aria-label="签名文字"
+        />
+        <select id="signFont" aria-label="签名字体">
+          <option value="script">手写体</option>
+          <option value="serif">楷体</option>
+          <option value="sans">简洁体</option>
+        </select>
+      </div>
+      <div class="signPaper">
+        <canvas id="signPad" width="1440" height="500" aria-label="签名画布"></canvas>
+        <span id="signPlaceholder"></span>
+      </div>
+      <div class="signSettings">
+        <span>墨色</span>
+        <button class="swatch" aria-label="黑色" aria-pressed="true" data-ink="#172034"></button>
+        <button class="swatch" aria-label="蓝色" aria-pressed="false" data-ink="#1749b8"></button>
+        <button class="swatch" aria-label="红色" aria-pressed="false" data-ink="#ba2636"></button>
+        <div class="spacer"></div>
+        <button class="link" id="signUndo" hidden>撤销一笔</button>
+        <button class="link" id="signClear">清空</button>
+      </div>
+      <p id="signHint" role="status">添加后可拖动定位和缩放。此签名不含数字证书。</p>
+      <div class="actions">
+        <button class="secondary" id="signCancel">取消</button>
+        <button class="primary" id="signInsert" disabled>添加到页面</button>
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

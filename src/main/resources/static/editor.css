@@ -1,0 +1,446 @@
+/* Page tools and the shared PDF viewport */
+.tools {
+  padding: 10px 0;
+}
+.tools input {
+  padding: 7px;
+  min-width: 0;
+}
+.tools input[type='color'] {
+  width: 38px;
+  height: 36px;
+  padding: 3px;
+}
+.tools .on {
+  background: #eaf1ff;
+  color: var(--blue);
+  border-color: #bdcfff;
+}
+.tools button {
+  padding: 7px 11px;
+}
+.tools {
+  gap: 6px;
+}
+.tools button,
+.tools select {
+  font-size: 13px;
+  min-height: 36px;
+}
+.tools button svg {
+  width: 17px;
+  height: 17px;
+}
+.page-tools {
+  border-bottom: 1px solid var(--line);
+  padding-top: 0;
+}
+.page-tools button:not(:hover) {
+  border-color: transparent;
+  color: #465571;
+}
+.page-tools [data-do='delete']:hover {
+  background: #fff1f4;
+  color: #c32a41;
+  border-color: #fccdd5;
+}
+.edit-tools [data-do='signature'] {
+  color: var(--blue);
+}
+#tip {
+  font-size: 13px;
+  padding-bottom: 4px;
+}
+.preserve {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: #328473;
+  font-size: 13px;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+.pages,
+.canvas {
+  border-radius: 10px;
+  background: #eef2fa;
+  height: clamp(380px, calc(100dvh - 405px), 900px);
+  overflow: auto;
+  padding: 12px;
+}
+.pages button {
+  font-size: 13px;
+  padding: 10px;
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: white;
+}
+.pages .on {
+  background: var(--blue);
+  color: white;
+}
+.canvas {
+  display: flex;
+}
+#sheet {
+  position: relative;
+  cursor: crosshair;
+  background: white;
+  margin: auto;
+  flex: none;
+  box-shadow: 0 2px 9px #14234122;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+#sheet img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+.mark {
+  position: absolute;
+  white-space: pre;
+  line-height: 1.1;
+  pointer-events: none;
+}
+.pages button:not(.on):hover {
+  background: #f7faff;
+}
+#stage:has(.editor) .file {
+  padding: 8px 12px;
+}
+#stage:has(.editor) .actions {
+  margin-top: 14px;
+}
+#stage:has(.editor) .tools .spacer {
+  min-width: 0;
+}
+
+/* Native text layer and continuation sheets */
+#formatBar {
+  padding: 0 0 0 12px;
+  border-left: 1px solid var(--line);
+  gap: 6px;
+}
+#formatBar select {
+  padding: 7px 9px;
+}
+#formatBar em,
+#formatBar b {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 21px;
+}
+#formatBar button {
+  min-width: 34px;
+}
+#flowStatus.warning {
+  color: #b83535;
+}
+.editor .canvas.flowHost {
+  display: block;
+  padding: 14px 12px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  min-width: 0;
+}
+.sheetStack {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.flowSheet {
+  position: relative;
+  flex: none;
+  background: white;
+  box-shadow: 0 2px 9px #14234122;
+}
+.flowLayer,
+.flowSheet > img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.flowSheet > img {
+  pointer-events: none;
+  user-select: none;
+}
+.flowLayer {
+  cursor: text;
+  user-select: text;
+  touch-action: auto;
+}
+.flowLayer textarea.paragraph {
+  display: block;
+  position: absolute;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  border: none;
+  border-radius: 1px;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  background: none;
+  color: transparent;
+  box-shadow: none;
+  cursor: text;
+  caret-color: #154bef;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  user-select: text;
+  letter-spacing: normal;
+}
+.flowLayer textarea.paragraph:hover {
+  outline: 1px solid #84afffaa;
+  background: #528bfe0c;
+}
+.flowLayer textarea.fill {
+  background: #337fff17;
+  box-shadow: inset 0 -1px #4082fc;
+  padding-left: 3px;
+}
+.flowLayer textarea.edited {
+  box-shadow: inset 0 -1px #13ae865a;
+}
+.flowLayer textarea.paragraph:focus,
+.flowLayer textarea.draft {
+  background: white;
+  outline: 1.5px solid #437afa;
+  color: var(--ink-color);
+  z-index: 3;
+  box-shadow: 0 0 0 3px #367cff16;
+  overflow: auto;
+}
+.flowLayer textarea.paragraph::selection {
+  background: #b3d3ff;
+  color: #162640;
+}
+.flowSheet:focus-within {
+  z-index: 2;
+}
+#sheet.flowSheet {
+  overflow: visible;
+  touch-action: auto;
+}
+#sheet.editing {
+  cursor: default;
+  touch-action: auto;
+}
+
+/* Signature canvas and transform handles */
+#signatureDialog {
+  width: 540px;
+  max-width: 94vw;
+  max-height: 92dvh;
+  padding: clamp(16px, 4vw, 26px);
+}
+.signModes {
+  margin: 18px 0 14px;
+  display: flex;
+  background: #eef3fb;
+  border-radius: 10px;
+  padding: 4px;
+}
+.signModes button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 7px;
+  color: #5b6b86;
+  font-weight: 500;
+}
+.signModes [aria-pressed='true'] {
+  background: white;
+  color: var(--blue);
+  box-shadow: 0 1px 5px #1b458418;
+}
+#signFields,
+.signSettings {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#signFields {
+  margin-bottom: 12px;
+}
+#signName {
+  flex: 1;
+  min-width: 0;
+}
+#signFont {
+  padding-inline: 10px;
+}
+.signPaper {
+  border: 1px dashed #b2c2dc;
+  border-radius: 10px;
+  position: relative;
+  background: linear-gradient(
+    transparent 77%,
+    #edf1f7 77%,
+    #edf1f7 calc(77% + 1px),
+    transparent calc(77% + 1px)
+  );
+}
+#signPad {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#signPad.drawing {
+  cursor: crosshair;
+  touch-action: none;
+}
+#signPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #7586a3;
+  font-size: 13px;
+  pointer-events: none;
+}
+.signSettings {
+  margin: 16px 0;
+  color: #52627c;
+  font-size: 13px;
+}
+.swatch {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 1.5px var(--blue);
+}
+#signHint {
+  font-size: 12px;
+}
+#signatureDialog .actions {
+  margin-top: 18px;
+}
+.mark.signature {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  z-index: 4;
+  border-radius: 3px;
+}
+.signature:active {
+  cursor: grabbing;
+}
+.signature:hover,
+.signature:focus-within {
+  outline: 1.5px solid var(--blue);
+  outline-offset: 2px;
+  z-index: 5;
+}
+#sheet .signature img,
+.flowSheet .signature img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.signRemove,
+.signResize {
+  display: none;
+  position: absolute;
+  right: 0;
+  transform: translate(50%, -50%);
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px #14234140;
+}
+.signature:focus-within .signRemove,
+.signature:focus-within .signResize {
+  display: flex;
+}
+.signRemove {
+  top: -4px;
+  width: 23px;
+  height: 23px;
+}
+.signRemove svg {
+  width: 14px;
+  height: 14px;
+}
+.signRemove:hover {
+  background: #d53a54;
+  color: white;
+}
+.signResize {
+  bottom: 0;
+  transform: translate(50%, 50%);
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+.signature.nearTop .signRemove {
+  top: 10px;
+  right: 100%;
+}
+.signature.nearRight .signRemove {
+  right: 10px;
+}
+.signature.nearRight.nearTop .signRemove {
+  right: calc(100% - 11px);
+}
+
+@media (max-width: 850px) {
+  #formatBar {
+    padding: 0;
+    border: 0;
+  }
+  .editor {
+    display: block;
+  }
+  .pages {
+    display: flex;
+    gap: 5px;
+    height: auto;
+    padding: 6px;
+    margin-bottom: 6px;
+  }
+  .pages button {
+    min-width: 92px;
+    margin: 0;
+  }
+  .canvas {
+    padding: 6px;
+  }
+  .tools input[type='text'] {
+    width: 130px;
+  }
+  .tools button {
+    padding: 6px 8px;
+  }
+  .edit-tools {
+    gap: 5px;
+  }
+  .edit-tools button svg {
+    display: none;
+  }
+  .edit-tools .icon svg {
+    display: block;
+  }
+  .preserve {
+    margin-left: auto;
+  }
+  .page-tools .spacer {
+    display: none;
+  }
+}
